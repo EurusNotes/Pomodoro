@@ -7,12 +7,9 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap');
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ---- 基础（默认浅色） ---- */
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: #ffffff;
@@ -23,13 +20,12 @@
             color: #1d1d1f;
             user-select: none;
         }
-        
-        .container {
-            max-width: 600px;
-            width: 90%;
-            text-align: center;
-        }
-        
+
+        .container { max-width: 600px; width: 90%; text-align: center; }
+
+        /* 顶部主题切换按钮的容器（不破坏布局） */
+        .top-actions { display:flex; justify-content:flex-end; margin-bottom: 8px; }
+
         h1 {
             font-size: 42px;
             font-weight: 300;
@@ -47,28 +43,24 @@
             transition: all 0.3s ease;
             color: #1d1d1f;
         }
-        
-        .timer-display.running {
-            font-weight: 300;
-        }
+        .timer-display.running { font-weight: 300; }
         
         .progress-container {
             position: relative;
-            height: 12px;
+            height: 12px;                 /* 你要的更大进度条 */
             background: #f0f0f5;
             border-radius: 100px;
             margin: 50px 0;
             overflow: hidden;
         }
-        
         .progress-bar {
             position: absolute;
-            top: 0;
-            right: 0;
+            top: 0; right: 0;
             height: 100%;
             background: #1d1d1f;
             border-radius: 100px;
             transition: width 1s linear;
+            width: 100%;
         }
         
         .input-group {
@@ -78,7 +70,6 @@
             align-items: center;
             justify-content: center;
         }
-        
         .time-input {
             width: 100px;
             padding: 16px;
@@ -89,28 +80,13 @@
             text-align: center;
             transition: all 0.3s ease;
             background: white;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', -apple-system, sans-serif;
+            color:#1d1d1f;
         }
+        .time-input:focus { outline: none; border-color: #1d1d1f; }
+        .time-label { font-size: 18px; color: #86868b; font-weight: 400; letter-spacing: -0.3px; }
         
-        .time-input:focus {
-            outline: none;
-            border-color: #1d1d1f;
-        }
-        
-        .time-label {
-            font-size: 18px;
-            color: #86868b;
-            font-weight: 400;
-            letter-spacing: -0.3px;
-        }
-        
-        .button-group {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 40px;
-        }
-        
+        .button-group { display: flex; gap: 20px; justify-content: center; margin-top: 40px; }
         button {
             padding: 18px 50px;
             font-size: 18px;
@@ -119,49 +95,20 @@
             border-radius: 14px;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', -apple-system, sans-serif;
             letter-spacing: -0.3px;
         }
+        .btn-primary { background: #1d1d1f; color: white; }
+        .btn-primary:hover { background: #000000; transform: scale(1.02); }
+        .btn-secondary { background: #f5f5f7; color: #1d1d1f; }
+        .btn-secondary:hover { background: #e8e8ed; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
         
-        .btn-primary {
-            background: #1d1d1f;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #000000;
-            transform: scale(1.02);
-        }
-        
-        .btn-secondary {
-            background: #f5f5f7;
-            color: #1d1d1f;
-        }
-        
-        .btn-secondary:hover {
-            background: #e8e8ed;
-        }
-        
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none !important;
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
+        .pulse { animation: pulse 2s infinite; }
         @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.02);
-            }
-            100% {
-                transform: scale(1);
-            }
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
         }
         
         .complete-message {
@@ -173,35 +120,65 @@
             animation: fadeIn 0.5s forwards;
             letter-spacing: -0.5px;
         }
-        
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
+        @keyframes fadeIn { to { opacity: 1; } }
         
         @media (max-width: 600px) {
-            .timer-display {
-                font-size: 80px;
+            .timer-display { font-size: 80px; }
+            h1 { font-size: 32px; }
+            .input-group { flex-wrap: wrap; gap: 15px; }
+            .time-input { width: 80px; }
+        }
+
+        /* ---- 深色模式：通过 body.dark 强制；或系统首选项自动应用 ---- */
+        body.dark {
+            background: #1d1d1f;
+            color: #f5f5f7;
+        }
+        body.dark h1,
+        body.dark .timer-display,
+        body.dark .complete-message { color: #f5f5f7; }
+        body.dark .progress-container { background: #333; }
+        body.dark .progress-bar { background: #f5f5f7; }
+        body.dark .time-input {
+            background: #2c2c2e; border: 1px solid #555; color: #f5f5f7;
+        }
+        body.dark .time-input:focus { border-color: #f5f5f7; }
+        body.dark .time-label { color: #aaa; }
+        body.dark .btn-primary { background: #f5f5f7; color: #1d1d1f; }
+        body.dark .btn-primary:hover { background: #ffffff; }
+        body.dark .btn-secondary { background: #2c2c2e; color: #f5f5f7; }
+        body.dark .btn-secondary:hover { background: #3a3a3c; }
+
+        /* 当用户没有手动选择时，自动跟随系统首选项 */
+        @media (prefers-color-scheme: dark) {
+            body.auto-theme {
+                background: #1d1d1f;
+                color: #f5f5f7;
             }
-            
-            h1 {
-                font-size: 32px;
+            body.auto-theme h1,
+            body.auto-theme .timer-display,
+            body.auto-theme .complete-message { color: #f5f5f7; }
+            body.auto-theme .progress-container { background: #333; }
+            body.auto-theme .progress-bar { background: #f5f5f7; }
+            body.auto-theme .time-input {
+                background: #2c2c2e; border: 1px solid #555; color: #f5f5f7;
             }
-            
-            .input-group {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-            
-            .time-input {
-                width: 80px;
-            }
+            body.auto-theme .time-input:focus { border-color: #f5f5f7; }
+            body.auto-theme .time-label { color: #aaa; }
+            body.auto-theme .btn-primary { background: #f5f5f7; color: #1d1d1f; }
+            body.auto-theme .btn-primary:hover { background: #ffffff; }
+            body.auto-theme .btn-secondary { background: #2c2c2e; color: #f5f5f7; }
+            body.auto-theme .btn-secondary:hover { background: #3a3a3c; }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- 主题切换按钮（不影响你原有按钮组） -->
+        <div class="top-actions">
+            <button class="btn-secondary" id="themeToggle" aria-label="Toggle theme">Toggle Dark Mode</button>
+        </div>
+
         <h1>Focus Timer</h1>
         
         <div class="timer-display" id="timerDisplay">00:00</div>
@@ -233,38 +210,74 @@
         let totalSeconds = 0;
         let remainingSeconds = 0;
         let isPaused = false;
-        
+
+        // ---------- 主题逻辑 ----------
+        // 规则：
+        // localStorage.theme = 'light' | 'dark' 表示用户手动选择；
+        // 不存在时走 auto（跟随系统），此时 body 使用 .auto-theme。
+        const THEME_KEY = 'theme';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+        function applyTheme() {
+            const saved = localStorage.getItem(THEME_KEY); // 'light' | 'dark' | null
+            document.body.classList.remove('dark', 'auto-theme');
+            if (saved === 'dark') {
+                document.body.classList.add('dark');
+            } else if (saved === 'light') {
+                // 保持浅色，啥也不加
+            } else {
+                // 自动：根据系统
+                document.body.classList.add('auto-theme');
+            }
+            updateToggleLabel();
+        }
+
+        function updateToggleLabel() {
+            const btn = document.getElementById('themeToggle');
+            const saved = localStorage.getItem(THEME_KEY);
+            const isDark = saved ? saved === 'dark' : prefersDark.matches; // 当前视觉是否黑
+            btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function toggleDarkMode() {
+            const saved = localStorage.getItem(THEME_KEY);
+            // 计算当前是否黑
+            const currentlyDark = saved ? (saved === 'dark') : prefersDark.matches;
+            // 切换并持久化
+            localStorage.setItem(THEME_KEY, currentlyDark ? 'light' : 'dark');
+            applyTheme();
+        }
+
+        // 当系统主题变化且用户未手动选择时，自动跟随
+        if (prefersDark && prefersDark.addEventListener) {
+            prefersDark.addEventListener('change', () => {
+                if (!localStorage.getItem(THEME_KEY)) applyTheme();
+            });
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', toggleDarkMode);
+        applyTheme();
+        // ---------- 主题逻辑结束 ----------
+
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        
         function playNotificationSound() {
             const oscillator = audioContext.createOscillator();
             const gainNode = audioContext.createGain();
-            
-            oscillator.connect(gainNode);
-            gainNode.connect(audioContext.destination);
-            
+            oscillator.connect(gainNode); gainNode.connect(audioContext.destination);
             oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
             oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.5);
-            
             gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-            
             oscillator.start(audioContext.currentTime);
             oscillator.stop(audioContext.currentTime + 0.5);
-            
             setTimeout(() => {
                 const oscillator2 = audioContext.createOscillator();
                 const gainNode2 = audioContext.createGain();
-                
-                oscillator2.connect(gainNode2);
-                gainNode2.connect(audioContext.destination);
-                
+                oscillator2.connect(gainNode2); gainNode2.connect(audioContext.destination);
                 oscillator2.frequency.setValueAtTime(800, audioContext.currentTime);
                 oscillator2.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.5);
-                
                 gainNode2.gain.setValueAtTime(0.3, audioContext.currentTime);
                 gainNode2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-                
                 oscillator2.start(audioContext.currentTime);
                 oscillator2.stop(audioContext.currentTime + 0.5);
             }, 600);
@@ -275,8 +288,7 @@
             const seconds = remainingSeconds % 60;
             document.getElementById('timerDisplay').textContent = 
                 `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-            
-            const progress = ((totalSeconds - remainingSeconds) / totalSeconds) * 100;
+            const progress = totalSeconds > 0 ? ((totalSeconds - remainingSeconds) / totalSeconds) * 100 : 0;
             document.getElementById('progressBar').style.width = `${100 - progress}%`;
         }
         
@@ -284,33 +296,21 @@
             if (!isPaused) {
                 const minutes = parseInt(document.getElementById('minutesInput').value) || 0;
                 const seconds = parseInt(document.getElementById('secondsInput').value) || 0;
-                
-                if (minutes === 0 && seconds === 0) {
-                    return;
-                }
-                
-                if (minutes > 300) {
-                    alert('Maximum time is 300 minutes');
-                    return;
-                }
-                
+                if (minutes === 0 && seconds === 0) return;
+                if (minutes > 300) { alert('Maximum time is 300 minutes'); return; }
                 totalSeconds = minutes * 60 + seconds;
                 remainingSeconds = totalSeconds;
             }
-            
             isPaused = false;
-            
             document.getElementById('inputGroup').style.display = 'none';
             document.getElementById('startBtn').style.display = 'none';
             document.getElementById('pauseBtn').style.display = 'inline-block';
             document.getElementById('completeMessage').style.display = 'none';
             document.getElementById('timerDisplay').classList.add('running');
-            
             timer = setInterval(() => {
                 if (remainingSeconds > 0) {
                     remainingSeconds--;
                     updateDisplay();
-                    
                     if (remainingSeconds <= 10 && remainingSeconds > 0) {
                         document.getElementById('timerDisplay').classList.add('pulse');
                     }
@@ -324,15 +324,12 @@
                     document.getElementById('startBtn').textContent = 'Start Again';
                 }
             }, 1000);
-            
             updateDisplay();
         }
         
         function pauseTimer() {
             if (timer) {
-                clearInterval(timer);
-                timer = null;
-                isPaused = true;
+                clearInterval(timer); timer = null; isPaused = true;
                 document.getElementById('pauseBtn').style.display = 'none';
                 document.getElementById('startBtn').style.display = 'inline-block';
                 document.getElementById('startBtn').textContent = 'Resume';
@@ -341,12 +338,8 @@
         }
         
         function resetTimer() {
-            clearInterval(timer);
-            timer = null;
-            isPaused = false;
-            remainingSeconds = 0;
-            totalSeconds = 0;
-            
+            clearInterval(timer); timer = null; isPaused = false;
+            remainingSeconds = 0; totalSeconds = 0;
             document.getElementById('timerDisplay').textContent = '00:00';
             document.getElementById('progressBar').style.width = '100%';
             document.getElementById('inputGroup').style.display = 'flex';
@@ -361,28 +354,16 @@
         document.addEventListener('keydown', (e) => {
             if (e.code === 'Space') {
                 e.preventDefault();
-                if (document.getElementById('startBtn').style.display !== 'none') {
-                    startTimer();
-                } else if (document.getElementById('pauseBtn').style.display !== 'none') {
-                    pauseTimer();
-                }
+                if (document.getElementById('startBtn').style.display !== 'none') startTimer();
+                else if (document.getElementById('pauseBtn').style.display !== 'none') pauseTimer();
             } else if (e.code === 'KeyR') {
                 resetTimer();
             }
         });
         
         // Enter key to start
-        document.getElementById('minutesInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                startTimer();
-            }
-        });
-        
-        document.getElementById('secondsInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                startTimer();
-            }
-        });
+        document.getElementById('minutesInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') startTimer(); });
+        document.getElementById('secondsInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') startTimer(); });
     </script>
 </body>
 </html>
